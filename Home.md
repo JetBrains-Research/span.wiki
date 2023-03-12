@@ -21,7 +21,7 @@ Required files:
    ChIP-Seq [Control](https://www.encodeproject.org/experiments/ENCSR444GJM/) of Human Monocytes
 3) [hg38.chrom.sizes](http://hgdownload.cse.ucsc.edu/goldenpath/hg38/bigZips/hg38.chrom.sizes) UCSC genome file for
    hg38.
-4) [Monocyte_H3K4me1_hg38_ENCFF396RZF.bw)](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF.bw)
+4) [Monocyte_H3K4me1_hg38_ENCFF396RZF.bw](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF.bw)
    treatment alignment visualization file
 
 All BAM files were aligned to the hg38 human genome reference.
@@ -61,7 +61,7 @@ Upload signal visualization files to JBR
    using `File | New Session...`
 
 2) Upload treatment and control
-   files: [Monocyte_H3K4me1_hg38_ENCFF396RZF.bw)](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF.bw)
+   files: [Monocyte_H3K4me1_hg38_ENCFF396RZF.bw](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF.bw)
    and [Monocyte_Control_hg38_ENCFF328STD.bw](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_Control_hg38_ENCFF328STD.bw).<br>
    Open files as remote URLs `File | Load URL(s)...` menu action or as local file
    using `File | Load BED file...` or `File | Load BigWig / Wig / BigBed file...`.<br>

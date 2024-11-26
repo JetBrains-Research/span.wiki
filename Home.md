@@ -1,17 +1,18 @@
 Semi-supervised peak calling example
 =====================================
-This document contains a description of the semi-supervised peak calling method together with the test dataset.
+This document describes the semi-supervised peak calling method and the test dataset.
 
 Please install all necessary tools:
 [SPAN](https://github.com/JetBrains-Research/span) Peak Caller and
 [JBR](https://github.com/JetBrains-Research/jbr) Genome Browser.
 
 The semi-supervised algorithm consists of the following steps:
-1) Fit unsupervised SPAN statistical data model 
-2) Upload treatment alignment visualization files to JBR 
+1) Fit unsupervised **SPAN 2.0** statistical data model and peaks
+2) Upload treatment alignment visualization files and peaks files to JBR.<br>
+   Most likely, peak-calling results are OK, and there is no need for a semi-supervised procedure.
 3) Create manual markup 
 4) Upload the SPAN model directly into the JBR session 
-5) Perform supervised learning procedure
+5) Perform a supervised learning procedure
 
 Required files:
 
@@ -28,13 +29,11 @@ All BAM files were aligned to the hg38 human genome reference.
 
 Additional files:
 
-1) [Monocyte_H3K4me1_hg38_ENCFF396RZF.span](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF.span)
-   SPAN precomputed model
-2) [Monocyte_H3K4me1_hg38_ENCFF396RZF_q0.05_peaks.narrowPeak](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF_q0.05_peaks.narrowPeak)
+1) [Monocyte_H3K4me1_hg38_ENCFF396RZF_q0.05_peaks.narrowPeak](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF_q0.05_peaks.narrowPeak)
    peaks produced by [MACS2](https://genomebiology.biomedcentral.com/articles/10.1186/gb-2008-9-9-r137)
-3) [Monocyte_H3K4me1_hg38_ENCFF396RZF_broad0.1_peaks.broadPeak](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF_broad0.1_peaks.broadPeak)
+2) [Monocyte_H3K4me1_hg38_ENCFF396RZF_broad0.1_peaks.broadPeak](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF_broad0.1_peaks.broadPeak)
    peaks produces by MACS2 `--broad`
-4) [Monocyte_H3K4me1_hg38_ENCFF396RZF-W200-G600-islands-summary-FDR0.01.bed](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF-W200-G600-islands-summary-FDR0.01.bed)
+3) [Monocyte_H3K4me1_hg38_ENCFF396RZF-W200-G600-islands-summary-FDR0.01.bed](https://artyomovlab.wustl.edu/publications/supp_materials/4Oleg/span_example/Monocyte_H3K4me1_hg38_ENCFF396RZF-W200-G600-islands-summary-FDR0.01.bed)
    peaks produced by [SICER](https://academic.oup.com/bioinformatics/article/25/15/1952/212783) <br>
    <small>Peaks obtained by MACS2 and SICER are given for comparison purposes.</small>
 
@@ -44,15 +43,11 @@ Fit unsupervised SPAN statistical data model
 Launch SPAN with the following command line.
 
 ```
-java -Xmx8G -jar span.jar analyze -t Monocyte_H3K4me1_hg38_ENCFF396RZF.bam -c Monocyte_Control_hg38_ENCFF328STD.bam --chrom.sizes hg38.chrom.sizes --threads 4
+java -Xmx8G -jar span.jar analyze -t Monocyte_H3K4me1_hg38_ENCFF396RZF.bam -c Monocyte_Control_hg38_ENCFF328STD.bam --chrom.sizes hg38.chrom.sizes --threads 4 --model Monocyte_H3K4me1_hg38_ENCFF396RZF.span --peaks Monocyte_H3K4me1_hg38_ENCFF396RZF.peak
 ```
 
-SPAN model will be saved under `/fit` folder. The model file will be later used for semi-supervised peak calling
+The model file `Monocyte_H3K4me1_hg38_ENCFF396RZF.span` may be later used for semi-supervised peak calling
 procedure.
-
-<small>
-You may skip this step if you have already downloaded the precomputed SPAN model.</small>
-
 
 Upload signal visualization files to JBR
 ----------------------------------------

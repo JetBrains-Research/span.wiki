@@ -9,7 +9,7 @@ Please install all necessary tools:
 The semi-supervised algorithm consists of the following steps:
 1) Fit unsupervised **SPAN 2.0** statistical data model and peaks
 2) Upload treatment alignment visualization files and peaks files to JBR.<br>
-   Most likely, peak-calling results are OK, and there is no need for a semi-supervised procedure.
+   *Most likely, peak-calling results are OK, and there is no need for a semi-supervised procedure.*
 3) Create manual markup 
 4) Upload the SPAN model directly into the JBR session 
 5) Perform a supervised learning procedure
